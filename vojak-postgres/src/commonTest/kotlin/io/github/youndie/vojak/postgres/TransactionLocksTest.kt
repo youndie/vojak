@@ -54,7 +54,8 @@ class TransactionLocksTest {
         db.text("select count(*)::text from vojak_test_ledger where ns = '$namespace'")
 
     private suspend fun prepare(db: Driver) {
-        db.execute("create table if not exists vojak_test_ledger (ns text not null, v int not null)").getOrThrow()
+        val _ =
+            db.execute("create table if not exists vojak_test_ledger (ns text not null, v int not null)").getOrThrow()
     }
 
     @Test
@@ -67,7 +68,7 @@ class TransactionLocksTest {
 
             val tx = db.begin().getOrThrow()
             mine.lockForTransaction(tx, ledger)
-            tx.execute("insert into vojak_test_ledger values ('$namespace', 1)").getOrThrow()
+            val _ = tx.execute("insert into vojak_test_ledger values ('$namespace', 1)").getOrThrow()
             assertNull(other.tryWithLock(ledger) { "ran" }, "held until the caller's transaction ends")
 
             tx.rollback().getOrThrow()
@@ -86,7 +87,7 @@ class TransactionLocksTest {
 
             val tx = db.begin().getOrThrow()
             mine.lockForTransaction(tx, ledger)
-            tx.execute("insert into vojak_test_ledger values ('$namespace', 1)").getOrThrow()
+            val _ = tx.execute("insert into vojak_test_ledger values ('$namespace', 1)").getOrThrow()
             tx.commit().getOrThrow()
 
             assertEquals("1", other.tryWithLock(ledger) { rowsFor(db) })

@@ -103,11 +103,12 @@ class PostgresLockStoreTest {
     fun contendedRunsNeverOverlap() =
         realTime {
             val db = observer()
-            db
-                .execute(
-                    "create table if not exists vojak_test_counter (ns text primary key, n int not null)",
-                ).getOrThrow()
-            db.execute("insert into vojak_test_counter values ('$namespace', 0)").getOrThrow()
+            val _ =
+                db
+                    .execute(
+                        "create table if not exists vojak_test_counter (ns text primary key, n int not null)",
+                    ).getOrThrow()
+            val _ = db.execute("insert into vojak_test_counter values ('$namespace', 0)").getOrThrow()
             var widest = 0
             val runsPerReplica = 500
 

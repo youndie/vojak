@@ -148,7 +148,7 @@ class JdbcLockStoreTest {
             val other = replica()
             repeat(50) {
                 a.withLock(migrate) { }
-                runCatching { a.withLock(migrate) { error("thrown") } }
+                assertFailsWith<IllegalStateException> { a.withLock(migrate) { error("thrown") } }
             }
             val inside = CompletableDeferred<Unit>()
             val holder =

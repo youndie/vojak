@@ -22,7 +22,7 @@ internal suspend fun QueryExecutor.text(sql: String): String =
 
 /** A statement whose result is not read — `SET LOCAL` and the like. Same single exit as [text]. */
 internal suspend fun QueryExecutor.run(sql: String) {
-    execute(sql).getOrThrow()
+    val _ = execute(sql).getOrThrow()
 }
 
 /**
