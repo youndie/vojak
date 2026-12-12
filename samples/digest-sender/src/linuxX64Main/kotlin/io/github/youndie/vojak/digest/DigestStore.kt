@@ -21,8 +21,8 @@ class DigestStore(
     private val guarded: Boolean = true,
 ) {
     suspend fun create() {
-        driver.execute(CREATE).getOrThrow()
-        driver.execute("insert into digest_state (id, last_sent, epoch) values (1, 0, 0) on conflict do nothing").getOrThrow()
+        val _ = driver.execute(CREATE).getOrThrow()
+        val _ = driver.execute("insert into digest_state (id, last_sent, epoch) values (1, 0, 0) on conflict do nothing").getOrThrow()
     }
 
     /**
