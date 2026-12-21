@@ -38,12 +38,13 @@ layer, so re-prioritising an item must never move its file.
 
 <!-- BEGIN INDEX -->
 
-## Open (2)
+## Open (3)
 
 | Task | | Priority | Size | Blocked by |
 |---|---|---|---|---|
 | [B-12](docs/backlog/B-12-release-0-1-0.md) `[ ]` | Release 0.1.0: vojak-core and vojak-postgres on Maven Central, checked by an outside consumer | P2 | S | B-11 |
 | [B-14](docs/backlog/B-14-report-the-abort-upstream.md) `[?]` | Report the I/O-error abort to sqlx4k upstream, with the fork's patch, once it has run | P3 | S | B-13 |
+| [B-18](docs/backlog/B-18-mutation-survivors.md) `[ ]` | What the first kaputt run left alive in the core and the kore bridge | P3 | S | - |
 
 ## Closed (15)
 
