@@ -2,6 +2,9 @@ plugins {
     kotlin("multiplatform")
     alias(libs.plugins.sborkaKmp)
     alias(libs.plugins.sborkaLint)
+    // Mutation testing (kaputt, through sborka): nothing is instrumented until `mutationTest` is
+    // named; then the lines changed since origin/main are. docs/README.md, «Mutation testing».
+    alias(libs.plugins.sborkaMutation)
     alias(libs.plugins.sborkaPublish)
 }
 
