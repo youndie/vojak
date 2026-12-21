@@ -49,6 +49,16 @@ make check      # the gate: backlog index, links and anchors present, coverage m
 make fix        # regenerate the backlog index, append missing coverage-map lines
 ```
 
+## Mutation testing
+
+The library modules apply sborka's `io.github.youndie.sborka.mutation` convention. It brings in [kaputt](https://github.com/youndie/kaputt) and pins its version. Nothing is instrumented until `mutationTest` is named. When it is, only lines changed since `origin/main` get mutants, and each mutant runs only the tests that reach it:
+
+```bash
+./gradlew :vojak-core:mutationTest -Pmutation.targets=jvm
+```
+
+`vojak-postgres` and `vojak-jdbc` need a database for their suites. The first run's survivors are in [B-18](backlog/B-18-mutation-survivors.md).
+
 ## Coverage map
 
 The list below is **checked** against the files on disk: a document missing here, or an entry with
